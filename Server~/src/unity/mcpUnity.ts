@@ -1,5 +1,6 @@
 import { v4 as uuidv4 } from 'uuid';
 import { fileURLToPath } from 'url';
+import path from 'path';
 import { Logger } from '../utils/logger.js';
 import { McpUnityError, ErrorType } from '../utils/errors.js';
 import { UnityConnection, ConnectionState, ConnectionStateChange, UnityConnectionConfig } from './unityConnection.js';
@@ -64,6 +65,7 @@ export class McpUnity {
   private host: string = 'localhost';
   private requestTimeout = 10000;
   private authToken: string = '';
+  private projectPath: string | undefined;
   private startupError: McpUnityError | null = null;
 
   private connection: UnityConnection | null = null;
@@ -189,6 +191,7 @@ export class McpUnity {
     this.host = config.host;
     this.requestTimeout = config.requestTimeout;
     this.authToken = config.authToken;
+    this.projectPath = config.settingsPath ? path.dirname(path.dirname(config.settingsPath)) : undefined;
   }
 
   /**
@@ -469,6 +472,13 @@ export class McpUnity {
         reject(new McpUnityError(ErrorType.CONNECTION, `Send failed: ${err instanceof Error ? err.message : String(err)}`));
       }
     });
+  }
+
+  /**
+   * Root folder of the Unity project whose settings file was discovered, if any
+   */
+  public get unityProjectPath(): string | undefined {
+    return this.projectPath;
   }
 
   /**

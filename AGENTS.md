@@ -167,6 +167,8 @@ If no valid setting is found, Node falls back to:
 - `assign_material` — Assign materials to Renderer components
 - `modify_material` — Modify material properties (colors, floats, textures)
 - `get_material_info` — Get material details including all properties
+- `meshy_generate_model` — Start a Meshy text-to-3D or image-to-3D task (Node-only; requires `MESHY_API_KEY`)
+- `meshy_import_model` — Download a finished Meshy model as FBX into `Assets/` and refresh the AssetDatabase (Node-only)
 
 ### Available apps (current)
 - `show_unity_dashboard` — Open the Unity dashboard MCP App in VS Code

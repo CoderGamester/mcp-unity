@@ -29,6 +29,7 @@ import { registerDuplicateGameObjectTool, registerDeleteGameObjectTool, register
 import { registerBatchExecuteTool } from './tools/batchExecuteTool.js';
 import { registerShowUnityDashboardTool } from './tools/showUnityDashboardTool.js';
 import { registerGetScenesHierarchyTool } from './tools/getScenesHierarchyTool.js';
+import { registerMeshyGenerateModelTool, registerMeshyImportModelTool } from './tools/meshyTools.js';
 import { registerGetMenuItemsResource } from './resources/getMenuItemResource.js';
 import { registerGetConsoleLogsResource } from './resources/getConsoleLogsResource.js';
 import { registerGetHierarchyResource } from './resources/getScenesHierarchyResource.js';
@@ -100,6 +101,10 @@ registerGetMaterialInfoTool(server, mcpUnity, toolLogger);
 
 // Register Batch Execute Tool (high-priority for performance)
 registerBatchExecuteTool(server, mcpUnity, toolLogger);
+
+// Register Meshy 3D generation tools
+registerMeshyGenerateModelTool(server, toolLogger);
+registerMeshyImportModelTool(server, mcpUnity, toolLogger);
 
 // Register all resources into the MCP server
 registerGetTestsResource(server, mcpUnity, resourceLogger);

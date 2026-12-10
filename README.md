@@ -148,6 +148,12 @@ The following tools are available for manipulating and querying Unity scenes and
 - `batch_execute`: Executes multiple tool operations in a single batch request, reducing round-trips and enabling atomic operations with optional rollback on failure
   > **Example prompt:** "Create 10 empty GameObjects named Enemy_1 through Enemy_10 in a single batch operation"
 
+- `meshy_generate_model`: Starts a [Meshy](https://www.meshy.ai) text-to-3D or image-to-3D generation task with the latest Meshy model (requires `MESHY_API_KEY`, see [Optional: Generate 3D Models with Meshy](#meshy))
+  > **Example prompt:** "Generate a low poly wooden treasure chest"
+
+- `meshy_import_model`: Waits for a Meshy task, downloads the model as FBX into `Assets/` and refreshes the AssetDatabase so it can be placed with `add_asset_to_scene`
+  > **Example prompt:** "Import the treasure chest once it is ready and add it to the scene"
+
 ### MCP App tools
 
 - `show_unity_dashboard`: Opens the Unity dashboard MCP App in VS Code (requires VS Code 1.109+)
@@ -448,6 +454,18 @@ The Unity endpoint requires HTTP Basic credentials with username `mcp-unity`, an
 The `add_package` tool is disabled by default because Unity packages can execute Editor code when they compile. Enable **Allow Package Installation** in Tools > MCP Unity > Server Window, or set `AllowPackageInstallation` to `true` in `ProjectSettings/McpUnitySettings.json`, only when package sources and MCP clients are trusted.
 
 Version 1.5.0 intentionally rejects 1.4.x Node bridges. Upgrade both the Unity and Node package components, run the Unity Configure action again if the package-cache path changed, and restart MCP clients.
+
+## <a name="meshy"></a>Optional: Generate 3D Models with Meshy
+
+The `meshy_generate_model` and `meshy_import_model` tools call the [Meshy API](https://docs.meshy.ai) from the Node server. Create an API key at https://www.meshy.ai/api and add it to the `env` of the `mcp-unity` server in your MCP client configuration:
+
+```json
+"env": {
+  "MESHY_API_KEY": "msy_..."
+}
+```
+
+Generation uses Meshy's `latest` model and consumes Meshy credits (see [pricing](https://docs.meshy.ai/en/api/pricing)). Models are saved under `Assets/Meshy/` by default, so the Node server must run on the same machine as the Unity Editor.
 
 ## Optional: Allow Remote MCP Bridge Connections
 
